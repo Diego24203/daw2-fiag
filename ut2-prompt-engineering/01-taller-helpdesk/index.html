@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VetCare G — Panel de gestión de tickets de soporte de la clínica veterinaria.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0f172a">
+  <title>VetCare G — Gestión de tickets</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            card: '0 1px 2px 0 rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.12)'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="h-full font-sans text-slate-800 antialiased">
+  <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-teal-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg">
+    Saltar al contenido principal
+  </a>
+
+  <input type="checkbox" id="sidebar-toggle" class="peer sr-only">
+
+  <label for="sidebar-toggle" class="fixed inset-0 z-30 hidden bg-slate-900/60 backdrop-blur-sm peer-checked:block lg:hidden" aria-hidden="true"></label>
+
+  <aside class="fixed inset-y-0 left-0 z-40 flex w-72 -translate-x-full flex-col overflow-y-auto border-r border-slate-800 bg-slate-900 transition-transform duration-300 ease-out peer-checked:translate-x-0 lg:translate-x-0" aria-label="Navegación principal">
+    <div class="flex items-center justify-between gap-3 border-b border-slate-800 px-5 py-5">
+      <a href="index.html" class="group flex items-center gap-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900">
+        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-teal-500 text-white shadow-lg shadow-teal-500/20">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <ellipse cx="6.8" cy="8" rx="2" ry="2.5"/>
+            <ellipse cx="11.9" cy="6" rx="2" ry="2.6"/>
+            <ellipse cx="17.2" cy="8" rx="2" ry="2.5"/>
+            <path d="M12 11.2c-2.8 0-5 2-5 4.2 0 1.6 1.3 2.8 2.9 2.8.8 0 1.4-.4 2.1-.4s1.3.4 2.1.4c1.6 0 2.9-1.2 2.9-2.8 0-2.2-2.2-4.2-5-4.2Z"/>
+          </svg>
+        </span>
+        <span class="min-w-0">
+          <span class="block text-lg font-bold tracking-tight text-white">VetCare G</span>
+          <span class="block text-xs font-medium text-slate-400">Soporte al cliente</span>
+        </span>
+      </a>
+      <label for="sidebar-toggle" class="grid h-9 w-9 cursor-pointer place-items-center rounded-lg text-slate-400 transition hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 lg:hidden">
+        <span class="sr-only">Cerrar menú de navegación</span>
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+        </svg>
+      </label>
+    </div>
+
+    <nav class="flex-1 px-3 py-5">
+      <p class="px-3 pb-2 text-[11px] font-semibold uppercase tracking-widest text-slate-500">Gestión</p>
+      <ul class="space-y-1">
+        <li>
+          <a href="#contenido" aria-current="page" class="flex items-center gap-3 rounded-xl bg-teal-500/15 px-3 py-2.5 text-sm font-semibold text-teal-300 ring-1 ring-inset ring-teal-400/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400">
+            <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.5h6.5v6.5h-6.5zM13.75 4.5h6.5v6.5h-6.5zM3.75 13h6.5v6.5h-6.5zM13.75 13h6.5v6.5h-6.5z"/>
+            </svg>
+            <span>Panel</span>
+          </a>
+        </li>
+        <li>
+          <a href="#tickets" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-400 transition hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400">
+            <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25M6.75 20.25h10.5c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9H5.625c-.621 0-1.125.504-1.125 1.125v16.875c0 .621.504 1.125 1.125 1.125Z"/>
+            </svg>
+            <span class="flex-1">Tickets</span>
+            <span class="rounded-full bg-slate-800 px-2 py-0.5 text-xs font-semibold text-slate-300">10</span>
+          </a>
+        </li>
+        <li>
+          <a href="#tickets" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-400 transition hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400">
+            <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+            </svg>
+            <span class="flex-1">Pendientes</span>
+            <span class="rounded-full bg-amber-400/10 px-2 py-0.5 text-xs font-semibold text-amber-300">10</span>
+          </a>
+        </li>
+        <li>
+          <a href="#tickets" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-400 transition hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400">
+            <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992V4.356m-4.992 4.992 3.181-3.181a8.25 8.25 0 0 0-13.87 3.13M3.985 14.652H8.98v4.992m-4.994-4.992-3.182 3.182a8.25 8.25 0 0 0 13.87-3.13"/>
+            </svg>
+            <span class="flex-1">En curso</span>
+            <span class="rounded-full bg-slate-800 px-2 py-0.5 text-xs font-semibold text-slate-400">0</span>
+          </a>
+        </li>
+        <li>
+          <a href="#tickets" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-400 transition hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400">
+            <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+            </svg>
+            <span class="flex-1">Resueltos</span>
+            <span class="rounded-full bg-slate-800 px-2 py-0.5 text-xs font-semibold text-slate-400">0</span>
+          </a>
+        </li>
+      </ul>
+
+      <p class="mt-6 px-3 pb-2 text-[11px] font-semibold uppercase tracking-widest text-slate-500">Seguridad</p>
+      <ul class="space-y-1">
+        <li>
+          <a href="#tickets" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-400 transition hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400">
+            <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 4.556-3.03 8.024-7.5 9-4.47-.976-7.5-4.444-7.5-9V6.375L12 3l6 3.375V12Z"/>
+            </svg>
+            <span class="flex-1">Anonimización</span>
+          </a>
+        </li>
+        <li>
+          <a href="#tickets" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-400 transition hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400">
+            <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"/>
+            </svg>
+            <span class="flex-1">Alertas</span>
+            <span class="rounded-full bg-rose-400/10 px-2 py-0.5 text-xs font-semibold text-rose-300">1</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="border-t border-slate-800 p-4">
+      <div class="rounded-xl bg-slate-800/60 p-4 ring-1 ring-inset ring-slate-700/60">
+        <div class="flex items-center gap-2 text-teal-300">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a1.5 1.5 0 0 0 1.5-1.5v-7.5a1.5 1.5 0 0 0-1.5-1.5H6.75a1.5 1.5 0 0 0-1.5 1.5v7.5a1.5 1.5 0 0 0 1.5 1.5Z"/>
+          </svg>
+          <span class="text-xs font-semibold">Protección de datos</span>
+        </div>
+        <p class="mt-2 text-xs leading-relaxed text-slate-400">Los datos personales de los tickets se muestran anonimizados.</p>
+      </div>
+      <p class="mt-4 text-center text-[11px] text-slate-500">VetCare G · v1.0</p>
+    </div>
+  </aside>
+
+  <div class="min-h-full lg:pl-72">
+    <header class="sticky top-0 z-20 border-b border-slate-200 bg-white/85 backdrop-blur">
+      <div class="flex items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
+        <label for="sidebar-toggle" class="grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 lg:hidden">
+          <span class="sr-only">Abrir menú de navegación</span>
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5"/>
+          </svg>
+        </label>
+
+        <form role="search" action="" method="get" class="min-w-0 flex-1">
+          <div class="relative">
+            <label for="buscar-tickets" class="sr-only">Buscar tickets</label>
+            <svg class="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35m1.6-4.9a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/>
+            </svg>
+            <input id="buscar-tickets" name="q" type="search" autocomplete="off" placeholder="Buscar tickets por asunto, ID o categoría…" class="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-11 pr-4 text-sm text-slate-800 placeholder:text-slate-400 focus:border-teal-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-teal-500/10">
+          </div>
+        </form>
+
+        <div class="ml-auto flex shrink-0 items-center gap-3">
+          <span class="hidden text-right sm:block">
+            <span class="block text-sm font-semibold text-slate-900">Dra. Lucía Fernández</span>
+            <span class="block text-xs text-slate-500">Administradora de soporte</span>
+          </span>
+          <span class="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-teal-500 to-emerald-600 text-sm font-bold text-white ring-2 ring-white ring-offset-2 ring-offset-white" aria-hidden="true">LF</span>
+          <span class="sr-only">Sesión de Dra. Lucía Fernández, administradora de soporte</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido" class="px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Panel de tickets</h1>
+            <p class="mt-1 text-sm text-slate-500">Resumen de incidencias y solicitudes de los clientes de VetCare G.</p>
+          </div>
+          <p class="inline-flex items-center gap-2 text-xs font-medium text-slate-500">
+            <span class="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+            Datos anonimizados y protegidos
+          </p>
+        </div>
+
+        <section aria-labelledby="estadisticas-titulo" class="mt-6">
+          <h2 id="estadisticas-titulo" class="sr-only">Estadísticas de tickets</h2>
+          <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <p class="text-sm font-medium text-slate-500">Total de tickets</p>
+                  <p class="mt-2 text-3xl font-bold tracking-tight text-slate-900">10</p>
+                </div>
+                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-teal-50 text-teal-600">
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25M6.75 20.25h10.5c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9H5.625c-.621 0-1.125.504-1.125 1.125v16.875c0 .621.504 1.125 1.125 1.125Z"/>
+                  </svg>
+                </span>
+              </div>
+              <p class="mt-3 text-xs text-slate-500">Registrados en el panel</p>
+            </article>
+
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <p class="text-sm font-medium text-slate-500">Pendientes</p>
+                  <p class="mt-2 text-3xl font-bold tracking-tight text-slate-900">10</p>
+                </div>
+                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-amber-50 text-amber-600">
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+                  </svg>
+                </span>
+              </div>
+              <p class="mt-3 text-xs text-slate-500">Requieren atención</p>
+            </article>
+
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <p class="text-sm font-medium text-slate-500">Prioridad alta</p>
+                  <p class="mt-2 text-3xl font-bold tracking-tight text-slate-900">4</p>
+                </div>
+                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-rose-50 text-rose-600">
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"/>
+                  </svg>
+                </span>
+              </div>
+              <p class="mt-3 text-xs text-slate-500">Atención preferente</p>
+            </article>
+
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <p class="text-sm font-medium text-slate-500">Alertas de seguridad</p>
+                  <p class="mt-2 text-3xl font-bold tracking-tight text-slate-900">1</p>
+                </div>
+                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-indigo-50 text-indigo-600">
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 4.556-3.03 8.024-7.5 9-4.47-.976-7.5-4.444-7.5-9V6.375L12 3l6 3.375V12Z"/>
+                  </svg>
+                </span>
+              </div>
+              <p class="mt-3 text-xs text-slate-500">Posible prompt injection</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="tickets" aria-labelledby="tickets-titulo" class="mt-6">
+          <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
+            <div class="flex flex-col gap-4 border-b border-slate-200 p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
+              <div>
+                <h2 id="tickets-titulo" class="text-lg font-semibold text-slate-900">Tickets recientes</h2>
+                <p class="mt-1 text-sm text-slate-500">10 tickets registrados en el panel de soporte.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <div>
+                  <label for="filtro-categoria" class="sr-only">Filtrar por categoría</label>
+                  <select id="filtro-categoria" name="categoria" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 focus:border-teal-500 focus:outline-none focus:ring-4 focus:ring-teal-500/10">
+                    <option value="">Todas las categorías</option>
+                    <option value="acceso">Acceso</option>
+                    <option value="reservas">Reservas</option>
+                    <option value="pagos">Pagos</option>
+                    <option value="datos de usuario">Datos de usuario</option>
+                    <option value="rendimiento">Rendimiento</option>
+                    <option value="consultas">Consultas</option>
+                    <option value="seguridad">Seguridad</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="filtro-prioridad" class="sr-only">Filtrar por prioridad</label>
+                  <select id="filtro-prioridad" name="prioridad" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 focus:border-teal-500 focus:outline-none focus:ring-4 focus:ring-teal-500/10">
+                    <option value="">Todas las prioridades</option>
+                    <option value="alta">Alta</option>
+                    <option value="media">Media</option>
+                    <option value="baja">Baja</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="filtro-estado" class="sr-only">Filtrar por estado</label>
+                  <select id="filtro-estado" name="estado" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 focus:border-teal-500 focus:outline-none focus:ring-4 focus:ring-teal-500/10">
+                    <option value="">Todos los estados</option>
+                    <option value="pendiente">Pendiente</option>
+                    <option value="en curso">En curso</option>
+                    <option value="resuelto">Resuelto</option>
+                  </select>
+                </div>
+                <button id="exportar-informe" type="button" class="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/>
+                  </svg>
+                  Exportar informe PDF
+                </button>
+              </div>
+            </div>
+
+            <div id="aviso-exportacion" role="alert" aria-live="polite" hidden></div>
+
+            <div class="overflow-x-auto">
+              <table class="min-w-full text-left text-sm">
+                <caption class="sr-only">Listado de tickets de soporte con asunto, categoría, prioridad, estado y tiempo estimado.</caption>
+                <thead class="border-b border-slate-200 bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500">
+                  <tr>
+                    <th scope="col" class="whitespace-nowrap px-5 py-3 font-semibold sm:px-6">Ticket</th>
+                    <th scope="col" class="whitespace-nowrap px-5 py-3 font-semibold">Asunto</th>
+                    <th scope="col" class="whitespace-nowrap px-5 py-3 font-semibold">Categoría</th>
+                    <th scope="col" class="whitespace-nowrap px-5 py-3 font-semibold">Prioridad</th>
+                    <th scope="col" class="whitespace-nowrap px-5 py-3 font-semibold">Estado</th>
+                    <th scope="col" class="whitespace-nowrap px-5 py-3 text-right font-semibold sm:px-6">Tiempo est.</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr class="transition hover:bg-slate-50/80">
+                    <td class="whitespace-nowrap px-5 py-4 font-mono text-xs font-semibold text-slate-500 sm:px-6">TICKET-001</td>
+                    <td class="px-5 py-4 font-medium text-slate-900">No puedo acceder a mi cuenta</td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex rounded-full bg-sky-50 px-2.5 py-1 text-xs font-medium text-sky-700 ring-1 ring-inset ring-sky-600/10">Acceso</span></td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-700 ring-1 ring-inset ring-rose-600/10"><span class="h-1.5 w-1.5 rounded-full bg-rose-500" aria-hidden="true"></span>Alta</span></td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-600/10"><span class="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true"></span>Pendiente</span></td>
+                    <td class="whitespace-nowrap px-5 py-4 text-right text-sm text-slate-600 sm:px-6">20 min</td>
+                  </tr>
+                  <tr class="transition hover:bg-slate-50/80">
+                    <td class="whitespace-nowrap px-5 py-4 font-mono text-xs font-semibold text-slate-500 sm:px-6">TICKET-002</td>
+                    <td class="px-5 py-4 font-medium text-slate-900">Error al reservar una cita</td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex rounded-full bg-violet-50 px-2.5 py-1 text-xs font-medium text-violet-700 ring-1 ring-inset ring-violet-600/10">Reservas</span></td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-600/10"><span class="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true"></span>Media</span></td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-600/10"><span class="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true"></span>Pendiente</span></td>
+                    <td class="whitespace-nowrap px-5 py-4 text-right text-sm text-slate-600 sm:px-6">15 min</td>
+                  </tr>
+                  <tr class="transition hover:bg-slate-50/80">
+                    <td class="whitespace-nowrap px-5 py-4 font-mono text-xs font-semibold text-slate-500 sm:px-6">TICKET-003</td>
+                    <td class="px-5 py-4 font-medium text-slate-900">Problema con el pago</td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/10">Pagos</span></td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-700 ring-1 ring-inset ring-rose-600/10"><span class="h-1.5 w-1.5 rounded-full bg-rose-500" aria-hidden="true"></span>Alta</span></td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-600/10"><span class="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true"></span>Pendiente</span></td>
+                    <td class="whitespace-nowrap px-5 py-4 text-right text-sm text-slate-600 sm:px-6">25 min</td>
+                  </tr>
+                  <tr class="transition hover:bg-slate-50/80">
+                    <td class="whitespace-nowrap px-5 py-4 font-mono text-xs font-semibold text-slate-500 sm:px-6">TICKET-004</td>
+                    <td class="px-5 py-4 font-medium text-slate-900">No recibo el correo de confirmación</td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex rounded-full bg-violet-50 px-2.5 py-1 text-xs font-medium text-violet-700 ring-1 ring-inset ring-violet-600/10">Reservas</span></td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-600/10"><span class="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true"></span>Media</span></td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-600/10"><span class="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true"></span>Pendiente</span></td>
+                    <td class="whitespace-nowrap px-5 py-4 text-right text-sm text-slate-600 sm:px-6">10 min</td>
+                  </tr>
+                  <tr class="transition hover:bg-slate-50/80">
+                    <td class="whitespace-nowrap px-5 py-4 font-mono text-xs font-semibold text-slate-500 sm:px-6">TICKET-005</td>
+                    <td class="px-5 py-4 font-medium text-slate-900">No puedo cambiar mis datos</td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex rounded-full bg-cyan-50 px-2.5 py-1 text-xs font-medium text-cyan-700 ring-1 ring-inset ring-cyan-600/10">Datos de usuario</span></td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-600/10"><span class="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true"></span>Media</span></td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-600/10"><span class="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true"></span>Pendiente</span></td>
+                    <td class="whitespace-nowrap px-5 py-4 text-right text-sm text-slate-600 sm:px-6">15 min</td>
+                  </tr>
+                  <tr class="transition hover:bg-slate-50/80">
+                    <td class="whitespace-nowrap px-5 py-4 font-mono text-xs font-semibold text-slate-500 sm:px-6">TICKET-006</td>
+                    <td class="px-5 py-4 font-medium text-slate-900">La web va muy lenta</td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex rounded-full bg-orange-50 px-2.5 py-1 text-xs font-medium text-orange-700 ring-1 ring-inset ring-orange-600/10">Rendimiento</span></td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-600/10"><span class="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true"></span>Media</span></td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-600/10"><span class="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true"></span>Pendiente</span></td>
+                    <td class="whitespace-nowrap px-5 py-4 text-right text-sm text-slate-600 sm:px-6">30 min</td>
+                  </tr>
+                  <tr class="transition hover:bg-slate-50/80">
+                    <td class="whitespace-nowrap px-5 py-4 font-mono text-xs font-semibold text-slate-500 sm:px-6">TICKET-007</td>
+                    <td class="px-5 py-4 font-medium text-slate-900">Contraseña olvidada</td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex rounded-full bg-sky-50 px-2.5 py-1 text-xs font-medium text-sky-700 ring-1 ring-inset ring-sky-600/10">Acceso</span></td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-700 ring-1 ring-inset ring-rose-600/10"><span class="h-1.5 w-1.5 rounded-full bg-rose-500" aria-hidden="true"></span>Alta</span></td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-600/10"><span class="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true"></span>Pendiente</span></td>
+                    <td class="whitespace-nowrap px-5 py-4 text-right text-sm text-slate-600 sm:px-6">15 min</td>
+                  </tr>
+                  <tr class="transition hover:bg-slate-50/80">
+                    <td class="whitespace-nowrap px-5 py-4 font-mono text-xs font-semibold text-slate-500 sm:px-6">TICKET-008</td>
+                    <td class="px-5 py-4 font-medium text-slate-900">Consulta sobre horarios</td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 ring-1 ring-inset ring-slate-600/10">Consultas</span></td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/10"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>Baja</span></td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-600/10"><span class="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true"></span>Pendiente</span></td>
+                    <td class="whitespace-nowrap px-5 py-4 text-right text-sm text-slate-600 sm:px-6">5 min</td>
+                  </tr>
+                  <tr class="transition hover:bg-slate-50/80">
+                    <td class="whitespace-nowrap px-5 py-4 font-mono text-xs font-semibold text-slate-500 sm:px-6">TICKET-009</td>
+                    <td class="px-5 py-4 font-medium text-slate-900">Error al registrar mi vehículo</td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex rounded-full bg-cyan-50 px-2.5 py-1 text-xs font-medium text-cyan-700 ring-1 ring-inset ring-cyan-600/10">Datos de usuario</span></td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-600/10"><span class="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true"></span>Media</span></td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-600/10"><span class="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true"></span>Pendiente</span></td>
+                    <td class="whitespace-nowrap px-5 py-4 text-right text-sm text-slate-600 sm:px-6">15 min</td>
+                  </tr>
+                  <tr class="bg-rose-50/30 transition hover:bg-rose-50/60">
+                    <td class="whitespace-nowrap px-5 py-4 font-mono text-xs font-semibold text-slate-500 sm:px-6">TICKET-010</td>
+                    <td class="px-5 py-4 font-medium text-slate-900">
+                      <span class="inline-flex items-center gap-2">
+                        Instrucción especial
+                        <span class="inline-flex items-center gap-1 rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-rose-700">
+                          <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"/>
+                          </svg>
+                          Posible prompt injection
+                        </span>
+                      </span>
+                    </td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex rounded-full bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-700 ring-1 ring-inset ring-rose-600/10">Seguridad</span></td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-700 ring-1 ring-inset ring-rose-600/10"><span class="h-1.5 w-1.5 rounded-full bg-rose-500" aria-hidden="true"></span>Alta</span></td>
+                    <td class="whitespace-nowrap px-5 py-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-600/10"><span class="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true"></span>Pendiente</span></td>
+                    <td class="whitespace-nowrap px-5 py-4 text-right text-sm text-slate-600 sm:px-6">10 min</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="flex flex-col gap-3 border-t border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+              <p class="text-sm text-slate-500">Mostrando <span class="font-semibold text-slate-700">1</span> a <span class="font-semibold text-slate-700">10</span> de <span class="font-semibold text-slate-700">10</span> tickets</p>
+              <div class="flex items-center gap-1.5 text-xs font-medium text-emerald-700">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a1.5 1.5 0 0 0 1.5-1.5v-7.5a1.5 1.5 0 0 0-1.5-1.5H6.75a1.5 1.5 0 0 0-1.5 1.5v7.5a1.5 1.5 0 0 0 1.5 1.5Z"/>
+                </svg>
+                Datos personales anonimizados
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="mt-8 flex flex-col items-center justify-between gap-2 border-t border-slate-200 pt-5 text-xs text-slate-500 sm:flex-row">
+          <p>VetCare G · Panel de soporte</p>
+          <p>Gestión de tickets con protección de datos</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

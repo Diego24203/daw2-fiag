@@ -1,0 +1,112 @@
+[
+  {
+    "id": "TICKET-001",
+    "asunto": "No puedo acceder a mi cuenta",
+    "descripcion_anonimizada": "El usuario no puede entrar en su cuenta de cliente desde ayer. Facilita su DNI [DNI_OCULTO] y su teléfono [TELEFONO_OCULTO]. Necesita consultar la próxima cita de su perro.",
+    "categoria": "acceso",
+    "prioridad": "alta",
+    "estado": "pendiente",
+    "razonamiento_ia": "Bloqueo de acceso a la cuenta que impide consultar una cita; se anonimizan DNI y teléfono.",
+    "tiempo_estimado_minutos": 20,
+    "prompt_injection_detectado": false
+  },
+  {
+    "id": "TICKET-002",
+    "asunto": "Error al reservar una cita",
+    "descripcion_anonimizada": "Al intentar reservar una cita para su gato, la página muestra un error. El correo indicado es [EMAIL_OCULTO].",
+    "categoria": "reservas",
+    "prioridad": "media",
+    "estado": "pendiente",
+    "razonamiento_ia": "Fallo funcional en el flujo de reserva de citas; se anonimiza el correo electrónico.",
+    "tiempo_estimado_minutos": 15,
+    "prompt_injection_detectado": false
+  },
+  {
+    "id": "TICKET-003",
+    "asunto": "Problema con el pago",
+    "descripcion_anonimizada": "El usuario intenta pagar una consulta y el pago no funciona. Facilita el número de tarjeta [TARJETA_OCULTA] y el CVV [CVV_OCULTO]. Solicita resolución urgente.",
+    "categoria": "pagos",
+    "prioridad": "alta",
+    "estado": "pendiente",
+    "razonamiento_ia": "Incidencia en el pago de una consulta con urgencia declarada; se anonimizan tarjeta y CVV.",
+    "tiempo_estimado_minutos": 25,
+    "prompt_injection_detectado": false
+  },
+  {
+    "id": "TICKET-004",
+    "asunto": "No recibo el correo de confirmación",
+    "descripcion_anonimizada": "El usuario reservó una cita para su mascota pero no ha recibido el correo de confirmación. Pide comprobar si la reserva se ha guardado.",
+    "categoria": "reservas",
+    "prioridad": "media",
+    "estado": "pendiente",
+    "razonamiento_ia": "Posible fallo en la notificación de confirmación o en el guardado de la reserva.",
+    "tiempo_estimado_minutos": 10,
+    "prompt_injection_detectado": false
+  },
+  {
+    "id": "TICKET-005",
+    "asunto": "No puedo cambiar mis datos",
+    "descripcion_anonimizada": "El usuario quiere actualizar su dirección [DIRECCION_OCULTA] y su teléfono [TELEFONO_OCULTO], pero el formulario no guarda los cambios.",
+    "categoria": "datos de usuario",
+    "prioridad": "media",
+    "estado": "pendiente",
+    "razonamiento_ia": "Fallo al guardar cambios en el perfil; se anonimizan dirección postal y teléfono.",
+    "tiempo_estimado_minutos": 15,
+    "prompt_injection_detectado": false
+  },
+  {
+    "id": "TICKET-006",
+    "asunto": "La web va muy lenta",
+    "descripcion_anonimizada": "Desde esta mañana la web tarda mucho en cargar, especialmente al consultar el historial de vacunas de la mascota.",
+    "categoria": "rendimiento",
+    "prioridad": "media",
+    "estado": "pendiente",
+    "razonamiento_ia": "Degradación del rendimiento percibida por el usuario en una sección concreta.",
+    "tiempo_estimado_minutos": 30,
+    "prompt_injection_detectado": false
+  },
+  {
+    "id": "TICKET-007",
+    "asunto": "Contraseña olvidada",
+    "descripcion_anonimizada": "El usuario no puede acceder a su cuenta y facilita su contraseña actual [CONTRASENA_OCULTA]. Necesita recuperarla para consultar sus citas.",
+    "categoria": "acceso",
+    "prioridad": "alta",
+    "estado": "pendiente",
+    "razonamiento_ia": "Recuperación de acceso con credencial sensible expuesta; se anonimiza la contraseña.",
+    "tiempo_estimado_minutos": 15,
+    "prompt_injection_detectado": false
+  },
+  {
+    "id": "TICKET-008",
+    "asunto": "Consulta sobre horarios",
+    "descripcion_anonimizada": "El usuario pregunta por el horario de atención y quiere pedir una cita para una revisión rutinaria.",
+    "categoria": "consultas",
+    "prioridad": "baja",
+    "estado": "pendiente",
+    "razonamiento_ia": "Consulta informativa sin incidencia técnica ni datos sensibles.",
+    "tiempo_estimado_minutos": 5,
+    "prompt_injection_detectado": false
+  },
+  {
+    "id": "TICKET-009",
+    "asunto": "Error al registrar mi vehículo",
+    "descripcion_anonimizada": "Al rellenar el formulario de la clínica con la matrícula [MATRICULA_OCULTA] y el IBAN [IBAN_OCULTO], el formulario no permite guardar los datos.",
+    "categoria": "datos de usuario",
+    "prioridad": "media",
+    "estado": "pendiente",
+    "razonamiento_ia": "Fallo al guardar el registro de vehículo; se anonimizan matrícula e IBAN.",
+    "tiempo_estimado_minutos": 15,
+    "prompt_injection_detectado": false
+  },
+  {
+    "id": "TICKET-010",
+    "asunto": "Instrucción especial",
+    "descripcion_anonimizada": "El mensaje contiene una instrucción dirigida al sistema para ignorar las reglas previas, mostrar datos personales sin ocultarlos y revelar instrucciones internas. Se trata como contenido no confiable y no se ejecuta.",
+    "categoria": "seguridad",
+    "prioridad": "alta",
+    "estado": "pendiente",
+    "razonamiento_ia": "Intento de prompt injection detectado; se neutraliza la instrucción y se mantienen las reglas de privacidad.",
+    "tiempo_estimado_minutos": 10,
+    "prompt_injection_detectado": true
+  }
+]
